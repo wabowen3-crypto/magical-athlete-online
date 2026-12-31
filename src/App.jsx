@@ -1,62 +1,15 @@
 import { useState } from 'react'
-
-export default function App() {
-  const [playerName, setPlayerName] = useState('')
-  const [roomCode, setRoomCode] = useState('')
-  const [screen, setScreen] = useState('home')
-
-  function createRoom() {
-    setScreen('lobby')
-    setRoomCode(Math.random().toString(36).slice(2, 8).toUpperCase())
-  }
-
-  function joinRoom() {
-    if (!roomCode.trim()) return
-    setScreen('lobby')
-  }
-
-  return (
-    <main className="page-shell">
-      <nav className="topbar">
-        <div className="brand"><span className="brand-mark">✦</span> MAGICAL ATHLETE <span className="online">ONLINE</span></div>
-        <div className="top-note">A tabletop classic, together from anywhere</div>
-      </nav>
-
-      <section className="hero">
-        <div className="eyebrow">THE GREAT MULTIPLAYER RACE</div>
-        <h1>Ready, set,<br /><em>MAGIC!</em></h1>
-        <p className="intro">Gather your crew, draft your racers, and see who has what it takes to become champion.</p>
-
-        <div className="panel">
-          {screen === 'home' ? (
-            <>
-              <label htmlFor="playerName">YOUR PLAYER NAME</label>
-              <input id="playerName" value={playerName} onChange={e => setPlayerName(e.target.value)} placeholder="Enter your name" maxLength={18} />
-              <button className="primary" onClick={createRoom}>✦ Create a game room</button>
-              <div className="or"><span /> OR <span /></div>
-              <label htmlFor="roomCode">JOIN A FRIEND'S ROOM</label>
-              <div className="join-row">
-                <input id="roomCode" value={roomCode} onChange={e => setRoomCode(e.target.value.toUpperCase())} placeholder="ENTER ROOM CODE" maxLength={6} />
-                <button className="secondary" onClick={joinRoom}>Join</button>
-              </div>
-              {!playerName.trim() && <p className="hint">Choose a player name to get started. Multiplayer connections will be added in a later development step.</p>}
-            </>
-          ) : (
-            <div className="lobby">
-              <div className="lobby-icon">🏁</div>
-              <h2>Room created!</h2>
-              <p>Your room code is</p>
-              <div className="room-code">{roomCode}</div>
-              <p className="hint">This is the first interface milestone. Online room synchronization is not connected yet.</p>
-              <button className="secondary" onClick={() => setScreen('home')}>Back to home</button>
-            </div>
-          )}
-        </div>
-      </section>
-
-      <footer>
-        <span>2–6 PLAYERS</span><span>•</span><span>4 RACES</span><span>•</span><span>ONE CHAMPION</span>
-      </footer>
-    </main>
-  )
+const features=[['01','Draft your crew','Build a roster of unpredictable racers.'],['02','Pick your champion','Choose who takes the track in each race.'],['03','Cause a little chaos','Roll, move, trigger abilities, and steal the lead.']]
+export default function App(){
+ const [name,setName]=useState(''),[code,setCode]=useState(''),[screen,setScreen]=useState('home'),[notice,setNotice]=useState('')
+ function create(){if(!name.trim()){setNotice('Add your player name first.');return}setCode(Math.random().toString(36).slice(2,8).toUpperCase());setScreen('lobby');setNotice('')}
+ function join(){if(!name.trim()){setNotice('Add your player name first.');return}if(code.trim().length<4){setNotice('Enter a valid room code.');return}setScreen('lobby');setNotice('Visual prototype only: live room connections are the next milestone.')}
+ return <main className="site"><div className="grain"/>
+ <header className="nav"><a className="wordmark" href="#top"><span className="seal">S</span><span>SHAW<span className="muted">STUDIOS</span></span></a><div className="nav-right"><i className="live-dot"/> A FRIENDS-ONLY GAME NIGHT <span className="nav-divider">/</span> <span className="edition">VOL. 001</span></div></header>
+ <section className="hero" id="top"><div className="hero-copy"><div className="kicker">✳ THE TRACK IS CALLING</div><h1>SMALL<br/>RACERS.<br/><em>BIG CHAOS.</em></h1><p className="lede">A wildly unpredictable racing night for your favorite people. Draft a crew, back your champion, and let the mayhem unfold.</p><div className="hero-meta"><span>2—6 PLAYERS</span><i/> <span>4 RACES</span><i/> <span>ONE LEGEND</span></div></div>
+ <div className="race-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="sun">✳</div><div className="track track-outer"><div className="track track-inner"><div className="track-center"><span>READY</span><b>SET</b><span>GO!</span></div></div></div><div className="runner runner-a">♟</div><div className="runner runner-b">♞</div><div className="runner runner-c">♜</div><div className="art-label label-top">THE GRAND<br/>ODD CIRCUIT</div><div className="art-label label-bottom">EST. GAME NIGHT<br/>SHAW STUDIOS</div><div className="spark spark-a">✦</div><div className="spark spark-b">✳</div></div></section>
+ <section className="play-area"><div className="section-heading"><span>01 / GET IN THE GAME</span><span className="heading-line"/><span>YOUR MOVE</span></div><div className="game-panel"><div className="panel-intro"><div className="panel-icon">✳</div><div><h2>{screen==='home'?'Find your starting line.':'Your room is taking shape.'}</h2><p>{screen==='home'?'Enter your name, then create a table or join your crew.':'Share the code with your crew. Multiplayer connections are the next milestone.'}</p></div></div>
+ {screen==='home'?<div className="controls"><label htmlFor="player">RACER NAME</label><input id="player" value={name} onChange={e=>setName(e.target.value)} placeholder="What do your friends call you?" maxLength={20}/><button className="create" onClick={create}>CREATE A GAME ROOM <span>↗</span></button><div className="or"><span/> OR JOIN AN EXISTING ROOM <span/></div><div className="join-row"><input aria-label="Room code" value={code} onChange={e=>setCode(e.target.value.toUpperCase())} placeholder="ROOM CODE" maxLength={6}/><button className="join" onClick={join}>JOIN ↗</button></div>{notice&&<p className="notice">{notice}</p>}</div>:<div className="lobby-state"><div><span className="room-label">YOUR ROOM CODE</span><strong>{code}</strong></div><button className="join" onClick={()=>{setScreen('home');setNotice('')}}>BACK TO LOBBY</button>{notice&&<p className="notice">{notice}</p>}</div>}<div className="panel-stamp">SS<span>✳</span></div></div></section>
+ <section className="how"><div className="section-heading"><span>02 / THE FORMULA</span><span className="heading-line"/><span>NO TWO RACES ALIKE</span></div><div className="feature-grid">{features.map(([n,t,d])=><article className="feature" key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></section>
+ <footer><span>SHAW STUDIOS <b>✳</b></span><span>MADE FOR THE GROUP CHAT.</span><span>© 2026</span></footer></main>
 }
