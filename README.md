@@ -1,8 +1,8 @@
-# Magical Athlete — Shaw Edition (v0.5)
+# Magical Athlete — Shaw Edition (v0.6)
 
 This is an in-progress rules and presentation upgrade to the local browser prototype.
 
-## Included in v0.5
+## Included in v0.6
 - The 36-character roster and the ability text transcribed from the supplied reference screenshots.
 - The board's finish marker is placed at the final track space (space 30).
 - Standee-style racer tokens and animated step-by-step movement retained.
@@ -24,3 +24,11 @@ npm run dev
 ```bash
 npm run build
 ```
+
+
+## Visual update (v0.6)
+- Added 36 character portrait crops sourced from the supplied character-card screenshots.
+- Reworked draft roster cards to use the original character art and ability text.
+- Reworked race standees and current-racer panel to show portrait artwork instead of emoji.
+- Added hover, depth, shadow, and dimensional card treatments.
+- Artwork is cropped from screenshots, so standalone high-resolution character art would improve edge quality and figure detail further.

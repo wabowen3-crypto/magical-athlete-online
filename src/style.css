@@ -10,3 +10,22 @@
 .finish-label{box-shadow:3px 3px 0 #172033;transform:rotate(-4deg)}
 @media(max-width:1050px){.roster-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.racer-card{min-height:190px;padding:10px}.racer-card small{font-size:9px}}
+/* v0.6 illustrated character treatment: source artwork cropped from supplied cards */
+.roster-grid{gap:16px}
+.racer-card{padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;text-align:left;min-height:0;background:#f8f3e8;border:2px solid #f8f3e8;border-radius:13px;color:#182238;box-shadow:0 5px 0 #0c1423,0 12px 22px #0003;transition:transform .2s,box-shadow .2s,border-color .2s}
+.racer-card:hover:not(:disabled){transform:translateY(-5px) rotate(-.4deg);box-shadow:0 9px 0 #0c1423,0 18px 26px #0004;border-color:#f4c84b}
+.racer-card:disabled{opacity:.55;filter:saturate(.55);}
+.racer-art-wrap{display:block;height:clamp(120px,14vw,180px);overflow:hidden;background:var(--racer);border-bottom:3px solid #182238;position:relative}
+.racer-art{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s;}
+.racer-card:hover:not(:disabled) .racer-art{transform:scale(1.055)}
+.racer-card-copy{display:flex;flex-direction:column;align-items:flex-start;padding:12px 14px 15px;gap:5px;flex:1}
+.racer-card-copy b{font:1000 16px/1.1 Nunito;color:#172033}
+.racer-card-copy strong{font:900 11px/1.25 Nunito;color:#b72b20}
+.racer-card-copy small{font:700 10px/1.45 Nunito;color:#50545a;margin-top:5px}
+.token.standee{width:clamp(38px,4.6vw,54px);min-height:68px;padding:3px 3px 4px;background:linear-gradient(145deg,#fffdf6,#ded6c4);border:2px solid #172033;border-radius:9px 9px 5px 5px;box-shadow:2px 5px 0 #080d17,0 5px 12px #0005;overflow:visible}
+.standee-art{width:100%;height:48px;object-fit:cover;object-position:center;border:1.5px solid #172033;border-radius:5px 5px 2px 2px;display:block}
+.token.standee small{font:900 6px/1.1 'DM Mono';color:#172033;max-width:100%;padding:2px 0 0;white-space:normal;text-align:center;letter-spacing:-.25px}
+.token.standee:after{bottom:-7px;height:6px;left:13%;right:13%;background:#172033;border-radius:0 0 3px 3px}
+.current-icon{overflow:hidden;border-radius:9px!important;flex:0 0 54px!important;width:54px!important;height:54px!important;padding:3px}
+.current-icon img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+@media(max-width:520px){.racer-art-wrap{height:105px}.racer-card-copy{padding:9px}.racer-card-copy b{font-size:13px}.racer-card-copy small{font-size:9px}.token.standee{width:32px;min-height:46px;padding:2px}.standee-art{height:32px}.token.standee small{font-size:4px}}
